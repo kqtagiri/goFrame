@@ -1,0 +1,10 @@
+go 1.27.2
+
+use (
+	./pkg
+	./services/api-gateway
+	./services/auth-service
+	./services/movie-service
+	./services/rating-service
+	./services/user-service
+)
