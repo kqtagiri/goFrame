@@ -3,6 +3,10 @@ services:
     build: 
       context: . 
       dockerfile: ./services/auth-service/Dockerfile
+    environment:
+      AUTH_CONN_STRING: ${AUTH_CONN_STRING_DOCKER}
+      DB_HOST: auth-db
+      REDIS_HOST: redis
     ports:
       - "9112:9111"
     depends_on: 
@@ -15,15 +19,15 @@ services:
   auth-db:
     image: postgres:18-bookworm
     environment:
-      POSTGRES_USER: ${AUTH-DB-USER}
-      POSTGRES_NAME: ${AUTH-DB-NAME}
-      POSTGRES_PASSWORD: ${AUTH-DB-PASS}
+      POSTGRES_USER: ${AUTH_DB_USER}
+      POSTGRES_DB: ${AUTH_DB_NAME}
+      POSTGRES_PASSWORD: ${AUTH_DB_PASS}
     ports:
       - "5432:5432"
     volumes:
       - auth_pgdata:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${AUTH-DB-USER}"]
+      test: ["CMD-SHELL", "pg_isready -U ${AUTH_DB_USER}"]
       interval: 5s
       timeout: 5s
       retries: 5
